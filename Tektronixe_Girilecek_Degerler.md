@@ -1,0 +1,12 @@
+fs=122.88*1e6;
+fft_core=4;
+fft_size=256;
+theta=32 %% 20us icin 32 dereceden 75 dereceye kadar denendi
+alpha=90-theta;
+fft_onecolumn_time=((fft_size/2)/fft_core)*(1/fs);
+Tm=20e-6; % en dusuk 20 us yapılabiliyor
+fft_time_axis_length_for_signal=Tm/fft_onecolumn_time; % Bir rampanın boyu yaklasık 77 fft sutunu
+fft_freq_axis_length_for_signal=fft_time_axis_length_for_signal*tan(alpha*pi/180);
+fft_one_row_freq=((fs/2)/(fft_size/2));
+BW=fft_one_row_freq*fft_freq_axis_length_for_signal;
+BW_Deviation_to_Tektronix=BW/2

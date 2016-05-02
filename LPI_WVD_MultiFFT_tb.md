@@ -73,11 +73,80 @@ architecture sim of LPI_WVD_MultiFFT_tb is
 	signal LPI_Parameters_ready_top			: std_logic;
 	signal Add_NewParams							: std_logic:='0';
 
+	-- synthesis translate_off
+	file xn_re_regarray_latched_file : text;
+	shared variable xn_re_regarray_latched_line: line;
+	file xn_re_file : text;
+	shared variable xn_re_line: line;
+	signal xn_equal_0_var		: natural range 0 to 16:= 0;
+	file xk_re_regarray_file : text;
+	shared variable xk_re_regarray_line: line;
+	-- synthesis translate_on
+	
 begin
 
 	clk_ext <= not clk_ext after clk_ext_halfperiod;
 	clk_ext_slow <= not clk_ext_slow after 2500 ps;--clk_ext_period; 2500ps olursa clk_ext_slow=200 MHz olur
 	rst_ext <= '0' after 3*clk_ext_period;
+	
+-- -- synthesis translate_off
+-- 	process
+-- 	begin
+-- 		if (start_FFTCores(0)/='1') then
+-- 			wait until start_FFTCores(0) = '1';
+-- 			file_open(xn_re_file,"xn_re_file.txt", WRITE_MODE);
+-- 			xn_equal_0_var<=0;
+-- 		end if;
+-- 		if xn_index(0) = std_logic_vector(to_unsigned((2),fft_log2N_bitwidth)) then
+-- 			xn_equal_0_var<=xn_equal_0_var+1;
+-- 		end if;
+-- 		if xn_equal_0_var=1 or ( xn_equal_0_var=2  and  xn_index(0) <= std_logic_vector(to_unsigned((2),fft_log2N_bitwidth)) ) then
+-- 			write(xn_re_line, to_integer(signed(xn_re(0))), right, 14);
+-- 			writeline(xn_re_file, xn_re_line);
+-- 		elsif xn_equal_0_var=2 then
+-- 			file_close(xn_re_file);
+-- 			wait;
+-- 		end if;
+-- 		wait for clk_ext_period;
+-- 	end process;
+-- 	
+-- 	process
+-- 	begin
+-- 		if (rfd(0)/='1') then
+-- 			wait until rfd(0) = '1';
+-- 		end if;
+-- 		file_open(xn_re_regarray_latched_file,"xn_re_regarray_latched.txt", WRITE_MODE);
+-- 		
+-- 		for indexn in 0 to (fft_size_N/2-1) loop
+-- 			--for time_index in 0 to (stft_image_timewidth-1) loop
+-- 				write(xn_re_regarray_latched_line, to_integer(signed(xn_re_regarray_latched(0)(indexn))), right, 14);
+-- 				--write(stft_re_vectors_line, character'val(9));-- Tab character
+-- 			--end loop;
+-- 			writeline(xn_re_regarray_latched_file, xn_re_regarray_latched_line);
+-- 		end loop;
+-- 		file_close(xn_re_regarray_latched_file);
+-- 		wait;
+-- 	end process;
+-- 	
+-- 	process
+-- 	begin
+-- 		if (edone(0)/='1') then
+-- 			wait until edone(0) = '1';
+-- 		end if;
+-- 		if (to_integer(unsigned(xk_index(0))) /= 1024) then
+-- 			wait until (to_integer(unsigned(xk_index(0))) = 1024);
+-- 		end if;
+-- 		file_open(xk_re_regarray_file,"xk_re_regarray.txt", WRITE_MODE);
+-- 		--xk_re_regarray(to_integer(unsigned(xk_index)))<=signed(xk_re);
+-- 		for indexk in 0 to (fft_size_N/2-1) loop
+-- 			write(xk_re_regarray_line, to_integer(signed(xk_re_regarray(indexk))), right, 14);
+-- 			writeline(xk_re_regarray_file, xk_re_regarray_line);
+-- 		end loop;
+-- 		file_close(xk_re_regarray_file);
+-- 		wait;
+-- 	end process;
+-- 	
+-- -- synthesis translate_on
 	
 	-- FMCW yukari rampali
 	FMCW: process
